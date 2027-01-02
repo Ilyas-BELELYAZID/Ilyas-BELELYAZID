@@ -308,7 +308,7 @@ Production data platform orchestrating real-time ETL pipelines. Built on **Medal
 
 ---
 
-### <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExd25qYzIzZ2s1bmM1c2p2djgxMzVqeG9qYTV4bW00aWphcDN3MXlwbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/XEDCJJwieUnivMrjHK/giphy.gif" width="30px"> [LeadScore AI](https://github.com/Moaad-Daoudi/predictive-lead-scoring-crm)
+### <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExd25qYzIzZ2s1bmM1c2p2djgxMzVqeG9qYTV4bW00aWphcDN3MXlwbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/XEDCJJwieUnivMrjHK/giphy.gif" width="30px"> [LeadScore AI](https://github.com/Ilyas-BELELYAZID/lead_scoring_crm)
 
 **Predictive Lead Scoring Engine & Multi-CRM Integration**
 
