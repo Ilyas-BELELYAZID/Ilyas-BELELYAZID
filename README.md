@@ -206,12 +206,61 @@
 
 | Project | Type | Impact | Stack |
 |---------|------|--------|-------|
+| **MedRAG Radiology** | Multimodal RAG | 22k+ cases, 0.75s search, $0 local | MedGemma 2, Qdrant, FastAPI, React |
+| **MLOps Platform** | MLOps / CI-CD | `< 2 min` zero-downtime ML delivery & auto-scaling | Jenkins, Docker, Kubernetes, FastAPI |
 | **AtlasLegalAI** | RAG Platform | Zero-hallucination legal analysis | LLMs, RAG, FastAPI, React |
 | **Job Intelligent** | Data Platform | Real-time job matching at scale | Airflow, Data Lake, ML |
+| **LeadScore AI** | ML & CRM Pipeline | +17.5 pts AUC vs manual scoring | Scikit-Learn, Odoo, HubSpot |
 | **PFE Matcher** | Scheduling Engine | Automated constraint solving | Java, Spring Boot, React |
 | **Marketplace** | Enterprise ERP | Multi-vendor commerce at scale | Odoo, Python, PostgreSQL |
 
 </div>
+
+### <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZXl4NTEwOHp0Z2hhNDkzcTR4ZDcyNjV0emlzcHRydGdvNnk2dHV6NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/Gn9cGMn9vl9oX0QCMX/giphy.gif" width="30px"> [MedRAG Radiology](https://github.com/Ilyas-BELELYAZID/med-multimodal-rag)
+
+**Diagnostic Radiology AI Assistant — 100% Local Multimodal RAG System**
+
+A privacy-first **Multimodal Retrieval-Augmented Generation (RAG)** Clinical Decision Support System cross-analyzing **2D radiology scans** (X-ray, CT, MRI, Ultrasound), **unstructured clinical notes**, and **structured EHR tables** from the **MultiCaRe v3.0.1** corpus. Engineered with dynamic two-level routing, hybrid domain/multimodal reranking, non-blocking TTFT streaming, and full **OpenInference** observability at zero API cost.
+
+<div align="center">
+
+| Component | Implementation |
+|-----------|-----------------|
+| 🧠 **VLM & Router** | MedGemma 2 E4B (`Q4_K_M`) + FunctionGemma-270M via Ollama |
+| 🔍 **Retrieval & Rerank** | BiomedCLIP (512d) + Docker Qdrant + MedCPT & Qwen3-VL |
+| 📄 **NLP & PDF RAG** | Presidio PHI masking + scispaCy NER + PyMuPDF adaptive RAG |
+| 🌐 **API & Observability** | FastAPI NDJSON streaming + Arize Phoenix tracing |
+| 🎨 **Frontend UI** | React 19 + Tailwind CSS + Three.js 3D Anatomy Viewer |
+
+</div>
+
+**Impact:** ✨ 22,496 cases & 70,003 scans indexed, 0.75s warm retrieval, 51/51 PyTest passed, $0 local inference  
+**Tech Stack:** `MedGemma 2` · `FunctionGemma` · `BiomedCLIP` · `MedCPT` · `Qwen3-VL` · `Qdrant` · `Ollama` · `SQLite` · `Presidio` · `scispaCy` · `FastAPI` · `Arize Phoenix` · `React 19` · `Three.js` · `Tailwind`
+
+---
+
+### <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZTB0aHZ3bnlneDVqYWM4bXR2YW41OGt3YzRvcXdpMzBjbXBscXF1eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/nQASPLzc7zbJpqjZDX/giphy.gif" width="30px"> [MLOps Predictive Platform](https://github.com/Ilyas-BELELYAZID/mlops-predictive-platform)
+
+**End-to-End MLOps Infrastructure — Continuous Deployment of Predictive Models**
+
+Production-grade **MLOps platform** structured around an **80% Platform / 20% Application** architecture. Bridges the gap between ML experimentation and reliable production serving by automating code quality checks, accuracy-gated model training, immutable containerization, and zero-downtime Kubernetes rollouts on every `git push`.
+
+<div align="center">
+
+| Component | Implementation |
+|-----------|-----------------|
+| 🔁 **CI/CD Orchestration** | 8-stage Jenkins declarative pipeline (`Jenkinsfile`) triggered via GitHub Webhooks |
+| 🛡️ **Automated Quality Gates** | Blocks builds on Flake8 violations, `pytest` failures (9/9), or accuracy `< 85%` |
+| 🤖 **ML & Serving Layer** | `scikit-learn` diagnostic model (`95.61%` acc, `99.04%` AUC) served via FastAPI & Pydantic v2 |
+| 🐳 **Container Packaging** | Multi-stage non-root Docker image (`156.28 MB`) with strict Python 3.13 parity |
+| ☸️ **Kubernetes CD & Scaling** | Zero-downtime `RollingUpdate` (`maxUnavailable: 0`), `/health` probes & HPA (`2 -> 5` pods at `231%` CPU) |
+
+</div>
+
+**Impact:** ⚡ `< 2 min` push-to-prod rollout, zero-downtime updates, instant `kubectl rollout undo` recovery  
+**Tech Stack:** `Python 3.13` · `Jenkins` · `Docker` · `Kubernetes` · `FastAPI` · `Scikit-learn` · `Pytest` · `Flake8` · `GitHub Webhooks`
+
+---
 
 ### <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdm5sdHhlZW4zZ2oycHpwODk1bzZlcjk4ZnZoNGc4cngwbDJyaDFjcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cdPbEwxFhD9gpvpGAn/giphy.gif" width="30px"> [AtlasLegalAI](https://github.com/tarik-boukaidi/Judiciaire-model)
 
@@ -256,6 +305,29 @@ Production data platform orchestrating real-time ETL pipelines. Built on **Medal
 
 **Impact:** 🚀 Real-time candidate-job alignment, scalable data processing  
 **Tech Stack:** `Apache Airflow` · `Docker` · `PostgreSQL` · `Parquet` · `spaCy` · `FastAPI` · `React/TypeScript` · `Power BI`
+
+---
+
+### <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExd25qYzIzZ2s1bmM1c2p2djgxMzVqeG9qYTV4bW00aWphcDN3MXlwbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/XEDCJJwieUnivMrjHK/giphy.gif" width="30px"> [LeadScore AI](https://github.com/Moaad-Daoudi/predictive-lead-scoring-crm)
+
+**Predictive Lead Scoring Engine & Multi-CRM Integration**
+
+End-to-end **Machine Learning lead qualification** pipeline replacing arbitrary manual scoring with calibrated conversion probabilities (**0–100%**). Engineered with strict **data leakage prevention**, explainable AI (**Odds Ratios**), and native integration into **Odoo CRM** alongside a **HubSpot CRM** SaaS benchmark.
+
+<div align="center">
+
+| Component | Implementation |
+|-----------|-----------------|
+| 🧹 **Data Pipeline** | Kaggle X Education (9,240 leads), leakage removal & 99th-percentile capping |
+| 🤖 **ML Engine** | Scikit-Learn `Pipeline` (`StandardScaler`, `OneHotEncoder`, Logistic Regression) |
+| 📊 **Evaluation** | ROC-AUC (`0.885` vs `0.710` manual), Odds Ratios (XAI) & Cumulative Gains |
+| 🏢 **Odoo CRM** | Native `probability` (%) & `priority` star-rating Kanban pipeline |
+| 🔄 **HubSpot CRM** | Custom `Lead Score IA` / `Lead Score Manuel` property mapping & free-tier benchmark |
+
+</div>
+
+**Impact:** 📈 +17.5 pts AUC gain over manual heuristics, -42% false positives, top 30% leads capture 74% of conversions  
+**Tech Stack:** `Python` · `Scikit-Learn` · `Pandas` · `NumPy` · `Odoo CRM` · `HubSpot CRM` · `Matplotlib` · `Seaborn` · `Jupyter`
 
 ---
 
@@ -480,7 +552,7 @@ I'm actively exploring internship opportunities and excited to work on challengi
 
 <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2liOG8zZHB3ZXl4OHZ0YnM4MWQwNXoxanYzcWI1eXI4a2ttdzh6cSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/95P1vO6r7rsk0/giphy.gif" width="190px" />
 
-**Last Updated:** 2026 • **Status:** 🟢 Open to Opportunities
+**Last Updated:** 2027 • **Status:** 🟢 Open to Opportunities
 
 </div>
 
